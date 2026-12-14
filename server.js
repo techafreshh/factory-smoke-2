@@ -2,7 +2,21 @@
 const http = require('node:http');
 const crypto = require('node:crypto');
 
-const PORT = Number(process.env.PORT) || 8104;
+const DEFAULT_PORT = 8104;
+
+// Accept only trimmed decimal digit strings mapping to a valid TCP port;
+// everything else (Infinity, NaN, hex/scientific notation, negatives, 0,
+// out-of-range integers, non-strings) falls back to DEFAULT_PORT.
+function resolvePort(rawPort) {
+  if (typeof rawPort !== 'string') return DEFAULT_PORT;
+  const trimmed = rawPort.trim();
+  if (!/^[0-9]+$/.test(trimmed)) return DEFAULT_PORT;
+  const port = Number(trimmed);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) return DEFAULT_PORT;
+  return port;
+}
+
+const PORT = resolvePort(process.env.PORT);
 
 // Process-lifetime state: dedupe (same url → same id) and reverse lookup for
 // collision checks (later issues use idToUrl for redirects and hit counts).

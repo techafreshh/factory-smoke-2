@@ -85,7 +85,7 @@ The server reads a single environment variable:
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `PORT` | `8104` | TCP port the HTTP server listens on. Non-numeric or unset values fall back to `8104`. |
+| `PORT` | `8104` | TCP port the HTTP server listens on. Unset or invalid values (non-numeric, non-integer, or outside `1`–`65535`) fall back to `8104`. |
 
 Start on a different port:
 
